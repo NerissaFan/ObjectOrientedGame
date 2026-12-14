@@ -1,6 +1,22 @@
+Bank bank;
+Interior interior;
 
-
-void setup(){
+void setup() {
   size(400, 400);
-  background(255);
+
+  bank = new Bank();
+  interior = new Interior();
+}
+
+void draw() {
+
+  if (bank.openDoor == false) {
+    bank.display();
+  } else {
+    interior.display();
+  }
+}
+
+void mousePressed() {
+  bank.checkDoor(mouseX, mouseY);
 }
